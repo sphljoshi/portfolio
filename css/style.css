@@ -111,10 +111,10 @@ body { transition: background-color 0.2s linear; }
   pointer-events: none;
   transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0);
 }
-.line { position: absolute; display: block; overflow: hidden; padding-top: 0.04em; }
+.line { position: absolute; display: block; overflow: hidden; line-height: 1; padding: 0.02em 0.02em 0.04em; }
 .line > span { display: block; transform: translateY(110%); transition: transform 1.5s var(--ease-out); }
-.line--1 { top: 12%; left: var(--pad); }
-.line--2 { bottom: 4%; right: var(--pad); }
+.line--1 { top: 10%; left: var(--pad); }
+.line--2 { bottom: 1%; right: var(--pad); }
 .line--2 > span { transition-delay: 0.08s; }
 .is-loaded .line > span { transform: translateY(0); transition-delay: 0.55s; }
 .is-loaded .line--2 > span { transition-delay: 0.65s; }
