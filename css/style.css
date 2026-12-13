@@ -290,13 +290,13 @@ body { transition: background-color 0.2s linear; }
 .statement__text {
   position: sticky; top: 50%;
   transform: translateY(-50%);
-  max-width: 1100px; margin: 0 auto;
+  max-width: 1250px; margin: 0 auto;
   text-align: center;
   font-family: "Anton", sans-serif; font-weight: 400; text-transform: uppercase;
-  font-size: clamp(1.9rem, 4vw, 4.2rem); line-height: 1.02; letter-spacing: 0;
+  font-size: clamp(2.4rem, 6.2vw, 6.4rem); line-height: 0.98; letter-spacing: -0.005em;
 }
 .statement__text .w { display: inline-block; opacity: var(--wo, 0.12); transition: opacity 0.25s linear; }
-.statement__text .w--hl { position: relative; color: var(--red); font-family: "Mrs Saint Delafield", cursive; text-transform: none; font-size: 1.15em; line-height: 0.89; vertical-align: top; padding: 0 0.08em; }
+.statement__text .w--hl { position: relative; color: var(--red); font-family: "Mrs Saint Delafield", cursive; text-transform: none; font-size: 1.15em; line-height: 0.85; vertical-align: top; padding: 0 0.08em; }
 .statement__text .w--hl::after {
   content: ""; position: absolute; left: 0; right: 0; top: 12%; bottom: 8%;
   background: var(--red);
