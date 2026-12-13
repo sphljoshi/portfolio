@@ -155,6 +155,8 @@
       heroEl.style.opacity = (1 - out).toFixed(3);
       // name + side copy fade so the card holds just the portrait, like Lando's face card
       heroEl.style.setProperty('--chrome', (1 - clamp01(e1 * 1.8)).toFixed(3));
+      // portrait drains to black & white as it becomes the card
+      heroEl.style.setProperty('--gs', clamp01(e1 * 1.3).toFixed(3));
 
       // marquees slide in opposite directions behind the card
       const mq = clamp01((p - 0.08) / 0.18) * (1 - out);
