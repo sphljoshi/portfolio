@@ -121,7 +121,7 @@
   const cols = [...document.querySelectorAll('.work__col')];
   const grid = document.querySelector('.work__grid');
   const colY = cols.map(() => 0);
-  const workEl = document.getElementById('work');
+  const workEl = document.getElementById('services') || document.getElementById('work');   // page colour returns to base as this arrives
 
   /* ---------------- one loop for everything ---------------- */
   let last = performance.now();
