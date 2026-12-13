@@ -401,3 +401,71 @@ body { transition: background-color 0.2s linear; }
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] { opacity: 1 !important; transform: none !important; }
 }
+
+/* ======================================================
+   Footer playground (js/footer.js)
+   ====================================================== */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.foot { position: relative; background: var(--bg); border-top: 1px solid rgba(241, 239, 233, 0.08); }
+.foot__pit {
+  position: relative;
+  height: 100svh; min-height: 560px;
+  overflow: hidden;
+  user-select: none; -webkit-user-select: none;
+}
+.foot__intro {
+  position: absolute; z-index: 0;
+  left: var(--pad); right: var(--pad); top: calc(var(--pad) + 7.5rem);
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.75rem 2rem;
+  pointer-events: none;
+}
+.foot__eyebrow {
+  margin: 0;
+  font-family: "Anton", sans-serif; text-transform: uppercase;
+  font-size: clamp(1.6rem, 3.4vw, 3.2rem); line-height: 1;
+  color: rgba(241, 239, 233, 0.22);
+}
+.foot__hint { margin: 0; font-size: 0.9rem; color: rgba(241, 239, 233, 0.6); }
+.foot__count { color: var(--red); font-weight: 700; }
+
+/* static layout: no JS, no physics or reduced motion */
+.foot__bodies {
+  position: absolute; inset: 0; z-index: 1;
+  display: flex; flex-wrap: wrap; align-content: center; justify-content: center;
+  gap: 0.6rem 0.8rem; padding: 9rem var(--pad) 3rem;
+}
+.fb { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
+.fb--letter {
+  font-family: "Anton", sans-serif; font-weight: 400;
+  font-size: clamp(4.6rem, 15vw, 15rem); line-height: 0.82;
+  color: var(--ink);
+}
+.fb--accent { color: var(--red); }
+.fb--chip {
+  padding: 0.95em 1.45em;
+  border: 1.5px solid rgba(241, 239, 233, 0.28); border-radius: 999px;
+  background: #18181b; color: var(--ink);
+  font-size: clamp(0.9rem, 1.25vw, 1.15rem); font-weight: 700; line-height: 1;
+}
+.fb--cta { background: var(--red); border-color: var(--red); color: #fff; }
+.fb--wa { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+
+/* physics on: every piece is placed by js */
+.foot__pit.is-physics .foot__bodies { display: block; padding: 0; }
+.foot__pit.is-physics .fb {
+  position: absolute; left: 0; top: 0;
+  will-change: transform;
+  cursor: grab; touch-action: none;
+}
+.foot__pit.is-physics .fb.is-held { cursor: grabbing; }
+
+.foot__bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 2rem;
+  padding: 1.4rem var(--pad);
+  border-top: 1px solid rgba(241, 239, 233, 0.08);
+  font-size: 0.85rem; color: rgba(241, 239, 233, 0.6);
+}
+.foot__links { display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem; }
+.foot__links a { color: var(--ink); }
+.foot__links a:hover { color: var(--red); }
