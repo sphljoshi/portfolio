@@ -41,25 +41,42 @@
   const loader = document.querySelector('.loader');
   const count = document.querySelector('.loader__count');
 
+  const sig = document.querySelector('.loader__sig');
+
+  // counter + signature share one progress value
   function runCounter(ms) {
     return new Promise((res) => {
       const start = performance.now();
       const step = (now) => {
         const p = Math.min((now - start) / ms, 1);
-        count.textContent = Math.round((1 - Math.pow(1 - p, 3)) * 100);
+        const w = Math.min(p / 0.85, 1);
+        const ls = w < 0.5 ? 2 * w * w : 1 - Math.pow(-2 * w + 2, 2) / 2;   // easeInOutQuad
+        count.textContent = Math.round(ls * 100);                          // counter tracks the pen
+        if (sig) {
+          sig.style.setProperty('--ls', ls.toFixed(4));
+          sig.style.setProperty('--ls-fill', Math.max(0, (p - 0.7) / 0.3).toFixed(3));
+        }
         p < 1 ? requestAnimationFrame(step) : res();
       };
       requestAnimationFrame(step);
     });
   }
 
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const loadImg = (im) => (im.decode ? im.decode().catch(() => {}) : Promise.resolve());
   const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+  // don't start writing until the script font is in (max 1.5s), so it never draws in a fallback font
+  const sigFont = document.fonts
+    ? Promise.race([document.fonts.load('190px "Mrs Saint Delafield"', 'Saphal Joshi'), wait(1500)]).catch(() => {})
+    : Promise.resolve();
 
-  Promise.all([loadImg(img), fontsReady, runCounter(reduceMotion ? 10 : 1300)]).then(() => {
+  sigFont.then(() => {
+    const counter = runCounter(reduceMotion ? 10 : 2200);
+    return Promise.all([loadImg(img), fontsReady, counter]);
+  }).then(() => wait(reduceMotion ? 0 : 350)).then(() => {
     document.body.classList.add('is-loaded');
     setTimeout(() => document.body.classList.add('is-intro-done'), 2400);
-    loader.addEventListener('transitionend', () => loader.remove(), { once: true });
+    loader.addEventListener('transitionend', (e) => { if (e.target === loader) loader.remove(); });
   });
 
   requestAnimationFrame(frame);
