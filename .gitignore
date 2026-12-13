@@ -1,0 +1,7 @@
+# screen recordings (reference only)
+*.mp4
+# unused experiments
+js/fluid.js
+assets/portrait-mask.webp
+assets/portrait-spidey.*
+assets/portrait.svg

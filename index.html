@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saphal Joshi — WordPress Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Mrs+Saint+Delafield&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Preloader -->
+  <div class="loader" aria-hidden="true">
+    <span class="loader__count">0</span>
+  </div>
+
+  <!-- Custom cursor -->
+  <div class="cursor" aria-hidden="true"><span class="cursor__label cursor__label--view">View</span></div>
+
+  <!-- Fixed nav (outside the pinned stage so it never shrinks) -->
+  <header class="nav">
+    <a class="nav__logo" href="#">SJ<sup>®</sup></a>
+    <nav class="nav__links">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#work">Services</a>
+    </nav>
+    <a class="nav__cta" href="#">Let's talk</a>
+  </header>
+
+  <!-- Pinned scroll stage: the hero shrinks into a card, marquees slide behind it, the signature draws over it -->
+  <div class="stage" id="stage">
+    <div class="stage__sticky">
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__row" data-dir="-1"><span>WordPress Developer &mdash; Custom Themes &mdash; Gutenberg Blocks &mdash; WordPress Developer &mdash; Custom Themes &mdash; Gutenberg Blocks &mdash;</span></div>
+        <div class="marquee__row marquee__row--accent" data-dir="1"><span>WooCommerce &mdash; Headless WP &mdash; Performance &mdash; WooCommerce &mdash; Headless WP &mdash; Performance &mdash;</span></div>
+      </div>
+
+  <section class="hero" id="hero">
+    <h1 class="hero__title">
+      <span class="line line--1"><span>Saphal</span></span>
+      <span class="line line--2"><span>Joshi</span></span>
+    </h1>
+
+    <div class="portrait">
+      <img class="portrait__img" src="assets/portrait.webp" alt="Saphal Joshi, WordPress developer" />
+    </div>
+
+    <div class="meta meta--left">
+      <p class="meta__eyebrow">WordPress Developer</p>
+      <p class="meta__text">Custom themes, Gutenberg blocks, WooCommerce and headless builds that are fast, accessible and easy for clients to edit.</p>
+    </div>
+
+    <div class="meta meta--right">
+      <p class="meta__eyebrow">Available</p>
+      <p class="meta__text">For freelance &amp; contract work</p>
+    </div>
+
+  </section>
+
+      <svg class="signature" viewBox="0 0 900 260" aria-hidden="true">
+        <text x="450" y="185" text-anchor="middle">Saphal Joshi</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Statement: words light up as you scroll, highlighted words are wiped in -->
+  <section class="statement" id="about">
+    <p class="statement__text">Building <em>fast</em> WordPress sites that rank, convert and stay <em>easy</em> to edit. Custom themes, blocks, stores and headless front ends, crafted to <em>last</em>.</p>
+  </section>
+
+  <!-- Portfolio -->
+  <section class="work" id="work">
+    <header class="work__head" data-reveal>
+      <h2 class="work__title">Selected work</h2>
+      <span class="work__count">(08)</span>
+    </header>
+    <div class="work__grid">
+        <div class="work__col" data-col="0">
+          <a class="card" href="#" data-reveal>
+            <svg class="card__frame" aria-hidden="true"><path /></svg>
+            <div class="card__media"><img src="assets/work/woocommerce-store.svg" alt="WooCommerce storefront with product grid" loading="lazy" /></div>
+            <p class="card__label"><span>WooCommerce Store</span><em>2025</em></p>
+          </a>
+          <a class="card" href="#" data-reveal>
+            <svg class="card__frame" aria-hidden="true"><path /></svg>
+            <div class="card__media"><img src="assets/work/membership-site.svg" alt="Membership site pricing tiers" loading="lazy" /></div>
+            <p class="card__label"><span>Membership Site</span><em>2024</em></p>
+          </a>
+        </div>
+        <div class="work__col" data-col="1">
+          <a class="card" href="#" data-reveal>
+            <svg class="card__frame" aria-hidden="true"><path /></svg>
+            <div class="card__media"><img src="assets/work/agency-theme.svg" alt="Bold dark agency WordPress theme" loading="lazy" /></div>
+            <p class="card__label"><span>Agency Theme</span><em>2025</em></p>
+          </a>
+          <a class="card" href="#" data-reveal>
+            <svg class="card__frame" aria-hidden="true"><path /></svg>
+            <div class="card__media"><img src="assets/work/restaurant-site.svg" alt="Restaurant website with menu" loading="lazy" /></div>
+            <p class="card__label"><span>Restaurant Site</span><em>2024</em></p>
+          </a>
+        </div>
+        <div class="work__col" data-col="2">
+          <a class="card" href="#" data-reveal>
+            <svg class="card__frame" aria-hidden="true"><path /></svg>
+            <div class="card__media"><img src="assets/work/gutenberg-blocks.svg" alt="Custom Gutenberg blocks in the block editor" loading="lazy" /></div>
+            <p class="card__label"><span>Gutenberg Blocks</span><em>2025</em></p>
+          </a>
+          <a class="card" href="#" data-reveal>
+            <svg class="card__frame" aria-hidden="true"><path /></svg>
+            <div class="card__media"><img src="assets/work/lms-platform.svg" alt="Online course platform lesson view" loading="lazy" /></div>
+            <p class="card__label"><span>LMS Platform</span><em>2024</em></p>
+          </a>
+        </div>
+        <div class="work__col" data-col="3">
+          <a class="card" href="#" data-reveal>
+            <svg class="card__frame" aria-hidden="true"><path /></svg>
+            <div class="card__media"><img src="assets/work/headless-wordpress.svg" alt="Headless WordPress front end with GraphQL" loading="lazy" /></div>
+            <p class="card__label"><span>Headless WP</span><em>2025</em></p>
+          </a>
+          <a class="card" href="#" data-reveal>
+            <svg class="card__frame" aria-hidden="true"><path /></svg>
+            <div class="card__media"><img src="assets/work/plugin-dashboard.svg" alt="Custom plugin analytics dashboard" loading="lazy" /></div>
+            <p class="card__label"><span>Plugin Dashboard</span><em>2023</em></p>
+          </a>
+        </div>
+    </div>
+  </section>
+
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/hero.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
