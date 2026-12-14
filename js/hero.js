@@ -24,8 +24,9 @@
   }
 
   /* ---------------- eyes: each iris turns toward the cursor ---------------- */
-  // reach, as a share of the iris width: well to the side, a little up/down (the lids clip the rest)
-  const REACH_X = 0.25, REACH_Y = 0.06;
+  // reach, as a share of the iris width: well to the side, clearly down, only a little up
+  // (the upper lid hides the iris and its highlight past that; the lower lid clips the rest)
+  const REACH_X = 0.25, REACH_DOWN = 0.2, REACH_UP = 0.07;
   const irises = [...hero.querySelectorAll('.portrait__iris')].map((el) => ({ el, x: 0, y: 0 }));
   function look(dt) {
     const k = damp(14, dt);
@@ -41,7 +42,7 @@
         const d = Math.hypot(dx, dy) || 1;
         const f = Math.min(1, d / 260) / d;       // full turn once the cursor is ~260px away
         gx = dx * f * w * REACH_X;
-        gy = dy * f * w * REACH_Y;
+        gy = dy * f * w * (dy > 0 ? REACH_DOWN : REACH_UP);
       }
       i.x += (gx - i.x) * k;
       i.y += (gy - i.y) * k;
