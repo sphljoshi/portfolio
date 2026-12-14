@@ -1,5 +1,5 @@
 /**
- * Hero: preloader, intro animation and subtle mouse parallax.
+ * Hero: preloader, intro animation, subtle mouse parallax and eyes that follow the cursor.
  */
 (() => {
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -13,12 +13,40 @@
   const damp = (k, dt) => 1 - Math.exp(-k * dt);
 
   /* ---------------- parallax: portrait one way, headline the other ---------------- */
-  const par = { x: 0, y: 0, tx: 0, ty: 0 };
+  const par = { x: 0, y: 0, tx: 0, ty: 0, cx: null, cy: null };
   if (!isTouch && !reduceMotion) {
     window.addEventListener('pointermove', (e) => {
       par.tx = e.clientX / window.innerWidth - 0.5;
       par.ty = e.clientY / window.innerHeight - 0.5;
+      par.cx = e.clientX; par.cy = e.clientY;
     }, { passive: true });
+    document.addEventListener('pointerleave', () => { par.cx = null; });
+  }
+
+  /* ---------------- eyes: each iris turns toward the cursor ---------------- */
+  // reach, as a share of the iris width: well to the side, a little up/down (the lids clip the rest)
+  const REACH_X = 0.25, REACH_Y = 0.06;
+  const irises = [...hero.querySelectorAll('.portrait__iris')].map((el) => ({ el, x: 0, y: 0 }));
+  function look(dt) {
+    const k = damp(14, dt);
+    for (const i of irises) {
+      const w = i.el.offsetWidth;
+      if (!w) continue;
+      let gx = 0, gy = 0;
+      if (par.cx !== null) {
+        const r = i.el.getBoundingClientRect();
+        const s = r.width / w;                    // the pinned stage scales the hero
+        const dx = par.cx - (r.left + r.width / 2 - i.x * s);
+        const dy = par.cy - (r.top + r.height / 2 - i.y * s);
+        const d = Math.hypot(dx, dy) || 1;
+        const f = Math.min(1, d / 260) / d;       // full turn once the cursor is ~260px away
+        gx = dx * f * w * REACH_X;
+        gy = dy * f * w * REACH_Y;
+      }
+      i.x += (gx - i.x) * k;
+      i.y += (gy - i.y) * k;
+      i.el.style.transform = `translate3d(${i.x.toFixed(2)}px, ${i.y.toFixed(2)}px, 0)`;
+    }
   }
 
   let last = performance.now();
@@ -33,6 +61,7 @@
       portrait.style.setProperty('--py', `${(-par.y * 8).toFixed(2)}px`);
       title.style.setProperty('--tx', `${(par.x * 34).toFixed(2)}px`);
       title.style.setProperty('--ty', `${(par.y * 14).toFixed(2)}px`);
+      look(dt);
     }
     requestAnimationFrame(frame);
   }

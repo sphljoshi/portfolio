@@ -126,6 +126,27 @@ body { transition: background-color 0.2s linear; }
 .portrait.has-dust .portrait__base, .portrait.has-dust .portrait__dust { display: block; }
 .portrait.has-dust .portrait__img { visibility: hidden; }
 
+/* Eyes that follow the cursor (js/hero.js): blank whites, irises and lid shading, clipped to the eye
+   openings by the whites' own alpha. Positions are % of assets/portrait.webp; at rest it matches the photo. */
+.portrait__eyes {
+  position: absolute; z-index: 1;                 /* above the dust canvases */
+  left: 36.667%; top: 30.417%; width: 25.365%; height: 3.565%;
+  background: url(../assets/eyes.webp) 0 0 / 100% 100% no-repeat;
+  -webkit-mask: url(../assets/eyes.webp) 0 0 / 100% 100% no-repeat;
+          mask: url(../assets/eyes.webp) 0 0 / 100% 100% no-repeat;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.is-intro-done .portrait__eyes { opacity: 1; }
+.portrait__eyes::after {                          /* lid shadow, so it falls on the iris as it moves */
+  content: ""; position: absolute; inset: 0;
+  background: url(../assets/eyes-shade.webp) 0 0 / 100% 100% no-repeat;
+  mix-blend-mode: multiply;
+}
+.portrait__iris { position: absolute; width: 20.945%; height: auto; translate: -50% -50%; }
+.portrait__iris--l { left: 17.675%; top: 48.726%; }
+.portrait__iris--r { left: 82.085%; top: 48.266%; }
+
 /* Headline */
 .hero__title {
   position: absolute;
