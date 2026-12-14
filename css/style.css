@@ -175,7 +175,7 @@ body { transition: background-color 0.2s linear; }
   z-index: 3;
   left: 50%;
   bottom: 0;
-  height: 90%;
+  height: 69%;
   transform: translate3d(calc(-50% + var(--px, 0px)), var(--py, 0px), 0);
   pointer-events: none;
   filter: grayscale(var(--gs, 0)) contrast(calc(1 + var(--gs, 0) * 0.08));
