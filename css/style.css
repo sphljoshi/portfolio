@@ -230,8 +230,24 @@ body { transition: background-color 0.2s linear; }
 
 /* Meta blocks */
 .meta { position: absolute; z-index: 5; max-width: 19rem; }
-.meta--left { left: var(--pad); bottom: 38%; }
-.meta--right { right: var(--pad); top: 30%; text-align: right; max-width: 14rem; }
+/* left block sits on the baseline of "Joshi": js/hero.js sets its top from .base-probe; this is the fallback */
+.meta--left { left: var(--pad); bottom: 6%; }
+.meta--right { right: var(--pad); top: 21%; text-align: right; max-width: 22rem; }
+.base-probe { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
+
+/* Hero stats: Anton numerals like the name, counted up by js/hero.js once the intro lands */
+.stats { display: flex; justify-content: flex-end; gap: clamp(1.75rem, 3vw, 3rem); margin-bottom: 2.4rem; }
+.stat { display: flex; flex-direction: column-reverse; align-items: flex-end; }
+.stat__num {
+  font-family: "Anton", sans-serif; font-size: clamp(3rem, 5vw, 4.75rem); line-height: 0.9;
+  color: var(--ink); font-variant-numeric: tabular-nums;
+}
+.stat__plus { color: var(--red); margin-left: 0.04em; }
+.stat__label .short { display: none; }
+.stat__label {
+  margin-top: 0.6rem; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; white-space: nowrap;
+  letter-spacing: 0.14em; color: var(--muted);
+}
 .meta__eyebrow {
   font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em;
   margin-bottom: 0.6rem; color: var(--red);
@@ -278,10 +294,19 @@ body { transition: background-color 0.2s linear; }
   .portrait { height: 64%; }
   .meta--left { left: var(--pad); top: auto; bottom: calc(64% + 0.5rem); max-width: 42%; }
   .meta--left .meta__text { display: none; }
-  .meta--right { right: auto; left: var(--pad); top: auto; bottom: 1.4rem; text-align: left; max-width: 60%;
-    padding: 0.55rem 0.85rem; border-radius: 999px; background: rgba(14,14,16,0.72); backdrop-filter: blur(6px); }
+  /* bottom bar: "Available" pill on the left, compact stats pill on the right */
+  .meta--right { left: var(--pad); right: var(--pad); top: auto; bottom: 1.4rem; max-width: none; text-align: left;
+    display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+  .meta--right > * { padding: 0.55rem 0.85rem; border-radius: 999px; background: rgba(14,14,16,0.72); backdrop-filter: blur(6px); }
+  .avail { order: -1; }
   .meta--right .meta__text { display: none; }
   .meta--right .meta__eyebrow { margin: 0; }
+  .stats { margin: 0; gap: 0.9rem; }
+  .stat { flex-direction: row-reverse; align-items: baseline; gap: 0.35rem; }
+  .stat__num { font-size: 1.05rem; line-height: 1; }
+  .stat__label { margin: 0; font-size: 0.62rem; }
+  .stat__label .long { display: none; }
+  .stat__label .short { display: inline; }
 }
 
 @media (prefers-reduced-motion: reduce) {

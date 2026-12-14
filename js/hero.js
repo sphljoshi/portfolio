@@ -50,6 +50,40 @@
     }
   }
 
+  /* ---------------- description sits on the baseline of "Joshi" ---------------- */
+  // Both blocks carry a zero-size .base-probe on their baseline. offsetTop ignores the intro/parallax
+  // transforms, so this lines up the resting layout. Mobile stacks the hero differently: CSS only there.
+  const metaLeft = hero.querySelector('.meta--left');
+  const nameProbe = title.querySelector('.line--2 .base-probe');
+  const textProbe = metaLeft && metaLeft.querySelector('.base-probe');
+  const stacked = matchMedia('(max-width: 820px)');
+  function alignMeta() {
+    if (!nameProbe || !textProbe) return;
+    metaLeft.style.top = metaLeft.style.bottom = '';
+    if (stacked.matches) return;
+    // sum offsetTop up to the hero (transformed spans count as offset parents too)
+    const topIn = (el, root) => { let y = 0; for (; el && el !== root; el = el.offsetParent) y += el.offsetTop; return y; };
+    metaLeft.style.top = `${topIn(nameProbe, hero) - topIn(textProbe, metaLeft)}px`;
+    metaLeft.style.bottom = 'auto';
+  }
+  alignMeta();
+  window.addEventListener('resize', alignMeta);
+  if (document.fonts) document.fonts.ready.then(alignMeta);
+
+  /* ---------------- stats count up as they fade in ---------------- */
+  const counters = [...hero.querySelectorAll('[data-count]')];
+  function countUp() {
+    if (reduceMotion) return;
+    const start = performance.now(), ms = 1600;
+    const step = (now) => {
+      const p = Math.min((now - start) / ms, 1), e = 1 - Math.pow(1 - p, 4);   // easeOutQuart
+      for (const c of counters) c.textContent = Math.round(e * +c.dataset.count);
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  if (!reduceMotion) for (const c of counters) c.textContent = '0';
+
   let last = performance.now();
   function frame(now) {
     const dt = Math.min((now - last) / 1000, 1 / 20);
@@ -105,6 +139,8 @@
     return Promise.all([loadImg(img), fontsReady, counter]);
   }).then(() => wait(reduceMotion ? 0 : 350)).then(() => {
     document.body.classList.add('is-loaded');
+    alignMeta();
+    setTimeout(countUp, 1100);                       // with the meta fade-in (.meta transition delay)
     setTimeout(() => document.body.classList.add('is-intro-done'), 2400);
     loader.addEventListener('transitionend', (e) => { if (e.target === loader) loader.remove(); });
   });

@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Mrs+Saint+Delafield&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=202612141830" />
+  <link rel="stylesheet" href="css/style.css?v=202612142000" />
 </head>
 <body id="top">
   <!-- Preloader -->
@@ -48,7 +48,7 @@
   <section class="hero" id="hero">
     <h1 class="hero__title">
       <span class="line line--1"><span>Saphal</span></span>
-      <span class="line line--2"><span>Joshi</span></span>
+      <span class="line line--2"><span>Joshi<i class="base-probe"></i></span></span>
     </h1>
 
     <div class="portrait">
@@ -62,12 +62,24 @@
 
     <div class="meta meta--left">
       <p class="meta__eyebrow">Creative Web Developer</p>
-      <p class="meta__text">I design and ship web experiences people remember, and the design systems that keep them consistent, built on fast, editable WordPress, WooCommerce and headless foundations.</p>
+      <p class="meta__text">I design and ship web experiences people remember, and the design systems that keep them consistent, built on fast, editable WordPress, WooCommerce and headless foundations.<i class="base-probe"></i></p>
     </div>
 
     <div class="meta meta--right">
-      <p class="meta__eyebrow">Available</p>
-      <p class="meta__text">For freelance &amp; contract work</p>
+      <dl class="stats">
+        <div class="stat">
+          <dt class="stat__label"><span class="long">Years of experience</span><span class="short">Yrs</span></dt>
+          <dd class="stat__num"><span data-count="10">10</span><span class="stat__plus">+</span></dd>
+        </div>
+        <div class="stat">
+          <dt class="stat__label"><span class="long">Projects delivered</span><span class="short">Projects</span></dt>
+          <dd class="stat__num"><span data-count="50">50</span><span class="stat__plus">+</span></dd>
+        </div>
+      </dl>
+      <div class="avail">
+        <p class="meta__eyebrow">Available</p>
+        <p class="meta__text">For freelance &amp; contract work</p>
+      </div>
     </div>
 
   </section>
@@ -256,7 +268,7 @@
   </footer>
 
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="js/hero.js?v=202612141830"></script>
+  <script src="js/hero.js?v=202612142000"></script>
   <!-- Portrait dust effect, switched off for now (2026-12-14). Uncomment to bring it back; js/dust.js and its CSS are untouched. -->
   <!-- <script src="js/dust.js?v=202612132238"></script> -->
   <script src="https://unpkg.com/matter-js@0.19.0/build/matter.min.js"></script>
