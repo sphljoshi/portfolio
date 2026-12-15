@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Mrs+Saint+Delafield&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=202612151700" />
+  <link rel="stylesheet" href="css/style.css?v=202612151900" />
 </head>
 <body id="top">
   <!-- Preloader -->
@@ -24,6 +24,22 @@
 
   <!-- Custom cursor -->
   <div class="cursor" aria-hidden="true"><span class="cursor__label cursor__label--view">View</span></div>
+
+  <!-- Liquid-glass refraction for the nav (Chromium only; main.js fills in each feImage map) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="glass-bar" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+      <feImage preserveAspectRatio="none" result="map" />
+      <feDisplacementMap in="SourceGraphic" in2="map" scale="26" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+    <filter id="glass-lens" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+      <feImage preserveAspectRatio="none" result="map" />
+      <feDisplacementMap in="SourceGraphic" in2="map" scale="22" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+    <filter id="glass-cta" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+      <feImage preserveAspectRatio="none" result="map" />
+      <feDisplacementMap in="SourceGraphic" in2="map" scale="24" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
 
   <!-- Fixed nav (outside the pinned stage so it never shrinks) -->
   <header class="nav">
@@ -274,6 +290,6 @@
   <!-- <script src="js/dust.js?v=202612132238"></script> -->
   <script src="https://unpkg.com/matter-js@0.19.0/build/matter.min.js"></script>
   <script src="js/footer.js?v=202612132238"></script>
-  <script src="js/main.js?v=202612151700"></script>
+  <script src="js/main.js?v=202612151900"></script>
 </body>
 </html>

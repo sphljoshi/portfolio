@@ -210,46 +210,57 @@ body { transition: background-color 0.2s linear; }
 }
 .nav__logo { font-family: "Anton", sans-serif; font-size: 1.6rem; letter-spacing: 0.02em; }
 .nav__logo sup { font-family: "Manrope", sans-serif; font-size: 0.55rem; margin-left: 2px; }
-/* frosted glass capsule (links + CTA) */
-.nav__links, .nav__cta {
+/* Liquid glass: edge refraction (Chromium: SVG displacement filters in index.html, maps from main.js),
+   a light blur everywhere else, and a specular rim. The bar's glass sits on ::before so the bar itself
+   never becomes a backdrop root, which would stop the lens from seeing the page behind it. */
+.nav__links::before, .nav__pill, .nav__cta {
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 32px rgba(0, 0, 0, 0.35);
+  -webkit-backdrop-filter: blur(6px) saturate(180%);
+  backdrop-filter: blur(6px) saturate(180%);
+  box-shadow: inset 0 10px 16px -12px rgba(255, 255, 255, 0.35), inset 0 -10px 16px -12px rgba(255, 255, 255, 0.2),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 10px 30px rgba(0, 0, 0, 0.35);
 }
-.nav__links { position: relative; display: flex; padding: 0.3rem; }
+.has-refraction .nav__links::before { backdrop-filter: url(#glass-bar) blur(2px) saturate(180%); }
+.has-refraction .nav__pill { backdrop-filter: url(#glass-lens) saturate(160%) brightness(1.1); }
+.has-refraction .nav__cta { backdrop-filter: url(#glass-cta) blur(2px) saturate(180%); }
+/* specular rim: bright at top-left and bottom-right, a 1px gradient ring */
+.nav__links::after, .nav__pill::after, .nav__cta::after {
+  content: ""; position: absolute; inset: 0; z-index: 3;
+  border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.1) 30%, rgba(255, 255, 255, 0.02) 50%,
+    rgba(255, 255, 255, 0.1) 70%, rgba(255, 255, 255, 0.5));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.nav__links { position: relative; display: flex; padding: 0.3rem; border-radius: 999px; }
+.nav__links::before { content: ""; position: absolute; inset: 0; z-index: 0; background: rgba(14, 14, 16, 0.45); }
+/* the glass is nearly clear, so the labels carry their own shadow for when big type passes behind */
+.nav__links a, .nav__cta { text-shadow: 0 0 10px rgba(0, 0, 0, 0.7), 0 1px 2px rgba(0, 0, 0, 0.5); }
 .nav__links a {
-  position: relative; z-index: 1;
+  position: relative; z-index: 2;
   padding: 0.55rem 1.1rem; border-radius: 999px;
   color: rgba(241, 239, 233, 0.65);
   transition: color 0.4s var(--ease-out);
 }
 .nav__links a:hover, .nav__links a.is-active { color: var(--ink); }
-/* the glass lens that slides to the active section */
+/* the lens: edges on springs in main.js, so it stretches toward its target, lifts while moving, then settles */
 .nav__pill {
-  position: absolute; top: 0.3rem; bottom: 0.3rem; left: 0;
-  width: var(--w, 0); transform: translateX(var(--x, 0));
-  border-radius: 999px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.07));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -1px 1px rgba(255, 255, 255, 0.12),
-    inset 0 0 14px rgba(255, 255, 255, 0.08), 0 2px 12px rgba(0, 0, 0, 0.3);
+  position: absolute; z-index: 1; top: 0.3rem; bottom: 0.3rem; left: 0;
+  width: var(--w, 0);
+  transform: translateX(var(--x, 0)) scale(1, var(--sy, 1));
+  background: rgba(255, 255, 255, calc(0.13 - var(--lift, 0) * 0.09));
   opacity: 0;
-  transition: transform 0.65s cubic-bezier(0.34, 1.4, 0.64, 1), width 0.65s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.35s;
+  transition: opacity 0.35s;
 }
 .nav__links.has-active .nav__pill { opacity: 1; }
 .nav__cta {
   position: relative;
   padding: 0.7rem 1.25rem;
-  transition: background 0.4s var(--ease-out), border-color 0.4s, box-shadow 0.4s;
+  background: rgba(14, 14, 16, 0.45);
+  transition: background 0.4s var(--ease-out);
 }
-.nav__cta:hover, .nav__cta.is-active {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.24);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 32px rgba(0, 0, 0, 0.35);
-}
-@media (prefers-reduced-motion: reduce) { .nav__pill { transition: opacity 0.35s; } }
+.nav__cta:hover, .nav__cta.is-active { background: rgba(255, 255, 255, 0.14); }
 
 /* Meta blocks */
 .meta { position: absolute; z-index: 5; max-width: 19rem; }

@@ -85,17 +85,41 @@
   }, { rootMargin: '0px 0px -8% 0px' });
   document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
 
-  /* ---------------- nav: glass lens follows the section under the 45% line ---------------- */
+  /* ---------------- nav: liquid-glass lens follows the section under the 45% line ---------------- */
   const navLinks = document.querySelector('.nav__links');
   const links = [...navLinks.querySelectorAll('a')];
   const pill = navLinks.querySelector('.nav__pill');
   const cta = document.querySelector('.nav__cta');
   const inView = new Set();
-  let lensOn = links[0];                              // parked here while hidden, so it fades in rather than slides in
-  const placeLens = () => {
-    pill.style.setProperty('--x', `${lensOn.offsetLeft}px`);
-    pill.style.setProperty('--w', `${lensOn.offsetWidth}px`);
+  let lensOn = null;
+  // lens edges ride springs (stepped in the main loop); the leading edge is stiffer,
+  // so the lens stretches toward its target and the tail catches up
+  const lens = { l: 0, r: 0, vl: 0, vr: 0, tl: 0, tr: 0, idle: true };
+  const aimLens = (snap) => {
+    lens.tl = lensOn.offsetLeft; lens.tr = lens.tl + lensOn.offsetWidth;
+    if (snap || reduceMotion) { lens.l = lens.tl; lens.r = lens.tr; lens.vl = lens.vr = 0; }
+    lens.idle = false;
   };
+  function stepLens(dt) {
+    if (lens.idle) return;
+    const right = lens.tl + lens.tr > lens.l + lens.r;
+    const kl = right ? 110 : 420, kr = right ? 420 : 110;
+    for (let i = 0, h = dt / 4; i < 4; i++) {
+      lens.vl += (kl * (lens.tl - lens.l) - 1.5 * Math.sqrt(kl) * lens.vl) * h; lens.l += lens.vl * h;
+      lens.vr += (kr * (lens.tr - lens.r) - 1.5 * Math.sqrt(kr) * lens.vr) * h; lens.r += lens.vr * h;
+    }
+    const speed = Math.abs(lens.vl) + Math.abs(lens.vr);
+    if (speed < 1 && Math.abs(lens.tl - lens.l) + Math.abs(lens.tr - lens.r) < 0.2) {
+      lens.l = lens.tl; lens.r = lens.tr; lens.vl = lens.vr = 0; lens.idle = true;
+    }
+    const w = lens.r - lens.l;
+    const lift = Math.min(1, speed / 2400);                                      // lifts (taller, clearer) while moving
+    const squash = Math.min(0.2, Math.max(0, w / (lens.tr - lens.tl) - 1) * 0.3); // and thins as it stretches
+    pill.style.setProperty('--x', `${lens.l.toFixed(2)}px`);
+    pill.style.setProperty('--w', `${w.toFixed(2)}px`);
+    pill.style.setProperty('--lift', lift.toFixed(3));
+    pill.style.setProperty('--sy', (1 + lift * 0.22 - squash).toFixed(3));
+  }
   const spy = new IntersectionObserver((entries) => {
     entries.forEach((e) => (e.isIntersecting ? inView.add(e.target.id) : inView.delete(e.target.id)));
     const active = links.find((a) => inView.has(a.hash.slice(1)));
@@ -103,12 +127,36 @@
       a.classList.toggle('is-active', a === active);
       if (a === active) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
     });
+    const wasShown = navLinks.classList.contains('has-active');
     navLinks.classList.toggle('has-active', !!active);
     cta.classList.toggle('is-active', inView.has('contact'));
-    if (active) { lensOn = active; placeLens(); }
+    if (active) { lensOn = active; aimLens(!wasShown); }   // appears in place, slides from then on
   }, { rootMargin: '-45% 0px -55% 0px' });
   [...links.map((a) => a.hash), '#contact'].forEach((id) => { const s = document.querySelector(id); if (s) spy.observe(s); });
-  new ResizeObserver(placeLens).observe(navLinks);    // link widths shift when the web font lands
+  new ResizeObserver(() => lensOn && aimLens(true)).observe(navLinks);   // link widths shift when the web font lands
+
+  // refraction maps: red = x shift, green = y shift, neutral (128) in the middle, strongest at the rim.
+  // Only Chromium applies SVG filters in backdrop-filter; elsewhere the glass stays blurred.
+  if (/Chrome\//.test(navigator.userAgent)) {
+    const prof = [[0, 1], [0.25, 0.55], [0.6, 0.18], [1, 0]];                  // rim -> inside: shift strength
+    const stops = (zone, ch) => {
+      const c = (d) => { const v = Math.round(128 + 127 * d); return ch === 'r' ? `rgb(${v},0,0)` : `rgb(0,${v},0)`; };
+      const s = (o, d) => `<stop offset="${o.toFixed(2)}%" stop-color="${c(d)}"/>`;
+      return prof.map(([t, d]) => s(t * zone * 100, d)).join('') + [...prof].reverse().map(([t, d]) => s(100 - t * zone * 100, -d)).join('');
+    };
+    const glassMap = (el) => {
+      const w = Math.max(el.offsetWidth, 1), h = Math.max(el.offsetHeight, 1);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">`
+        + `<linearGradient id="x">${stops(Math.min(0.5, h * 0.5 / w), 'r')}</linearGradient>`
+        + `<linearGradient id="y" x2="0" y2="1">${stops(0.45, 'g')}</linearGradient>`
+        + '<rect width="100%" height="100%" fill="url(#x)"/><rect width="100%" height="100%" fill="url(#y)" style="mix-blend-mode:screen"/></svg>';
+      return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+    };
+    [['glass-bar', navLinks], ['glass-lens', links[0]], ['glass-cta', cta]].forEach(([id, el]) => {
+      document.querySelector(`#${id} feImage`).setAttribute('href', glassMap(el));
+    });
+    document.documentElement.classList.add('has-refraction');
+  }
 
   /* ---------------- pinned stage ---------------- */
   const stage = document.getElementById('stage');
@@ -237,6 +285,8 @@
         c.style.transform = `translate3d(0, ${colY[i].toFixed(2)}px, 0)`;
       });
     } else cols.forEach((c) => { c.style.transform = ''; });
+
+    stepLens(dt);
 
     // card tilt
     tilt.forEach((t) => {
