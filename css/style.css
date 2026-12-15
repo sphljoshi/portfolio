@@ -210,23 +210,46 @@ body { transition: background-color 0.2s linear; }
 }
 .nav__logo { font-family: "Anton", sans-serif; font-size: 1.6rem; letter-spacing: 0.02em; }
 .nav__logo sup { font-family: "Manrope", sans-serif; font-size: 0.55rem; margin-left: 2px; }
-.nav__links { display: flex; gap: 2.25rem; }
-.nav__links a, .nav__cta { position: relative; }
-.nav__links a::after {
-  content: "";
-  position: absolute; left: 0; right: 0; bottom: -4px; height: 1px;
-  background: currentColor;
-  transform: scaleX(0); transform-origin: right;
-  transition: transform 0.6s var(--ease-out);
-}
-.nav__links a:hover::after { transform: scaleX(1); transform-origin: left; }
-.nav__cta {
-  padding: 0.7rem 1.25rem;
-  border: 1px solid rgba(241, 239, 233, 0.35);
+/* frosted glass capsule (links + CTA) */
+.nav__links, .nav__cta {
   border-radius: 999px;
-  transition: background 0.4s var(--ease-out), color 0.4s var(--ease-out), border-color 0.4s;
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 32px rgba(0, 0, 0, 0.35);
 }
-.nav__cta:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.nav__links { position: relative; display: flex; padding: 0.3rem; }
+.nav__links a {
+  position: relative; z-index: 1;
+  padding: 0.55rem 1.1rem; border-radius: 999px;
+  color: rgba(241, 239, 233, 0.65);
+  transition: color 0.4s var(--ease-out);
+}
+.nav__links a:hover, .nav__links a.is-active { color: var(--ink); }
+/* the glass lens that slides to the active section */
+.nav__pill {
+  position: absolute; top: 0.3rem; bottom: 0.3rem; left: 0;
+  width: var(--w, 0); transform: translateX(var(--x, 0));
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.07));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -1px 1px rgba(255, 255, 255, 0.12),
+    inset 0 0 14px rgba(255, 255, 255, 0.08), 0 2px 12px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transition: transform 0.65s cubic-bezier(0.34, 1.4, 0.64, 1), width 0.65s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.35s;
+}
+.nav__links.has-active .nav__pill { opacity: 1; }
+.nav__cta {
+  position: relative;
+  padding: 0.7rem 1.25rem;
+  transition: background 0.4s var(--ease-out), border-color 0.4s, box-shadow 0.4s;
+}
+.nav__cta:hover, .nav__cta.is-active {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+@media (prefers-reduced-motion: reduce) { .nav__pill { transition: opacity 0.35s; } }
 
 /* Meta blocks */
 .meta { position: absolute; z-index: 5; max-width: 19rem; }

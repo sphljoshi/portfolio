@@ -85,6 +85,31 @@
   }, { rootMargin: '0px 0px -8% 0px' });
   document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
 
+  /* ---------------- nav: glass lens follows the section under the 45% line ---------------- */
+  const navLinks = document.querySelector('.nav__links');
+  const links = [...navLinks.querySelectorAll('a')];
+  const pill = navLinks.querySelector('.nav__pill');
+  const cta = document.querySelector('.nav__cta');
+  const inView = new Set();
+  let lensOn = links[0];                              // parked here while hidden, so it fades in rather than slides in
+  const placeLens = () => {
+    pill.style.setProperty('--x', `${lensOn.offsetLeft}px`);
+    pill.style.setProperty('--w', `${lensOn.offsetWidth}px`);
+  };
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((e) => (e.isIntersecting ? inView.add(e.target.id) : inView.delete(e.target.id)));
+    const active = links.find((a) => inView.has(a.hash.slice(1)));
+    links.forEach((a) => {
+      a.classList.toggle('is-active', a === active);
+      if (a === active) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    });
+    navLinks.classList.toggle('has-active', !!active);
+    cta.classList.toggle('is-active', inView.has('contact'));
+    if (active) { lensOn = active; placeLens(); }
+  }, { rootMargin: '-45% 0px -55% 0px' });
+  [...links.map((a) => a.hash), '#contact'].forEach((id) => { const s = document.querySelector(id); if (s) spy.observe(s); });
+  new ResizeObserver(placeLens).observe(navLinks);    // link widths shift when the web font lands
+
   /* ---------------- pinned stage ---------------- */
   const stage = document.getElementById('stage');
   const heroEl = document.getElementById('hero');
